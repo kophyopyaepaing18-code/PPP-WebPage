@@ -1,0 +1,388 @@
+/* ==========================================================================
+   Base Styles & Custom Variables
+   ========================================================================== */
+:root {
+    --bg-dark: #0a192f;
+    --bg-card: #112240;
+    --text-main: #ccd6f6;
+    --text-muted: #8892b0;
+    --accent-blue: #00bcd4;
+    --accent-neon: #64ffda;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==========================================================================
+   Navigation Bar
+   ========================================================================== */
+.navbar {
+    background-color: rgba(10, 25, 47, 0.85);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    border-bottom: 1px solid rgba(0, 188, 212, 0.1);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.logo {
+    color: var(--accent-neon);
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--accent-blue);
+}
+
+/* ==========================================================================
+   General Component Elements
+   ========================================================================== */
+section {
+    padding: 100px 0;
+}
+
+.section-title {
+    font-size: 2rem;
+    color: var(--text-main);
+    margin-bottom: 40px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 50%;
+    height: 3px;
+    background-color: var(--accent-blue);
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: transparent;
+    border: 2px solid var(--accent-blue);
+    color: var(--accent-blue);
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: rgba(0, 188, 212, 0.1);
+    box-shadow: 0 0 15px rgba(0, 188, 212, 0.4);
+}
+
+/* ==========================================================================
+   Hero / About Section (With Circular Image Fix)
+   ========================================================================== */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 140px;
+}
+
+.hero-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.subtitle {
+    color: var(--accent-neon);
+    font-family: monospace;
+    font-size: 1rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: #e2e8f0;
+}
+
+.hero-content p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    max-width: 600px;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.hero-image img {
+    width: 300px;               /* Forces equal width */
+    height: 300px;              /* Forces equal height to create a perfect square grid */
+    border-radius: 50%;         /* Rounds the square into a clean circle */
+    object-fit: cover;          /* Prevents image skewing or stretching */
+    border: 3px solid var(--accent-blue);
+    box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
+    transition: var(--transition);
+}
+
+.hero-image img:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(0, 188, 212, 0.3);
+}
+
+/* ==========================================================================
+   Work Experience Section (Timeline)
+   ========================================================================== */
+.experience-section {
+    background-color: rgba(17, 34, 64, 0.3);
+}
+
+.timeline {
+    position: relative;
+    border-left: 2px solid var(--accent-blue);
+    padding-left: 30px;
+    margin-left: 10px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -41px;
+    top: 5px;
+    width: 20px;
+    height: 20px;
+    background-color: var(--bg-dark);
+    border: 3px solid var(--accent-neon);
+    border-radius: 50%;
+}
+
+.timeline-content {
+    background-color: var(--bg-card);
+    padding: 25px;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 188, 212, 0.05);
+}
+
+.timeline-content h3 {
+    color: #e2e8f0;
+}
+
+.company {
+    color: var(--accent-neon);
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 15px;
+}
+
+/* ==========================================================================
+   Skills Section
+   ========================================================================== */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.skills-card {
+    background-color: var(--bg-card);
+    padding: 30px;
+    border-radius: 8px;
+    border-bottom: 3px solid transparent;
+    transition: var(--transition);
+}
+
+.skills-card:hover {
+    transform: translateY(-5px);
+    border-bottom: 3px solid var(--accent-blue);
+}
+
+.skills-card h3 {
+    margin-bottom: 20px;
+    color: var(--accent-neon);
+    font-size: 1.3rem;
+}
+
+.skill-list {
+    list-style: none;
+}
+
+.skill-list li {
+    margin-bottom: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.skill-list i {
+    color: var(--accent-blue);
+}
+
+/* ==========================================================================
+   Contact Section
+   ========================================================================== */
+.contact-section {
+    background-color: rgba(17, 34, 64, 0.3);
+}
+
+.contact-subtitle {
+    color: var(--text-muted);
+    margin-bottom: 40px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 55px;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 25px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.info-item i {
+    font-size: 1.5rem;
+    color: var(--accent-neon);
+    background: var(--bg-card);
+    padding: 15px;
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-item h4 {
+    color: var(--text-main);
+}
+
+.info-item a, .info-item p {
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input, .contact-form textarea {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(0, 188, 212, 0.2);
+    padding: 15px;
+    color: var(--text-main);
+    border-radius: 4px;
+    font-family: inherit;
+    outline: none;
+    transition: var(--transition);
+}
+
+.contact-form input:focus, .contact-form textarea:focus {
+    border-color: var(--accent-neon);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(0, 188, 212, 0.05);
+}
+
+/* ==========================================================================
+   Responsive Mobile Adjustments
+   ========================================================================== */
+@media (max-width: 768px) {
+    .hero-inner {
+        flex-direction: column-reverse; /* Places profile image on top on narrow screens */
+        text-align: center;
+    }
+    
+    .hero-image {
+        justify-content: center;
+        margin-bottom: 20px;         /* Creates breathing room underneath the circle photo */
+    }
+    
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .nav-links {
+        display: none;                /* Standard fallback hidden navigation layout */
+    }
+}
